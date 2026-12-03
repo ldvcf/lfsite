@@ -116,7 +116,7 @@ footer{max-width:1120px;margin:110px auto 0;padding:28px 40px 40px;border-top:1p
 </div>
 
 <form id="message" class="form-card" action="https://api.web3forms.com/submit" method="POST">
-<input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+<input type="hidden" name="access_key" value="c1f3ce81-3fa3-4b8e-989c-ec24bbf269a2">
 <input type="hidden" name="subject" value="Nouveau message depuis ludovicfreitas.com">
 <input type="hidden" name="from_name" value="Site ludovicfreitas.com">
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
@@ -152,12 +152,6 @@ footer{max-width:1120px;margin:110px auto 0;padding:28px 40px 40px;border-top:1p
 const f=document.getElementById('message'),st=document.getElementById('status'),b=f.querySelector('button');
 f.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(f.access_key.value.startsWith('WEB3FORMS')){
-    const d=new FormData(f);
-    const body=`${d.get('projet')}\n\n${d.get('prenom')} ${d.get('nom')}\n${d.get('entreprise')}\n${d.get('email')}\nBudget : ${d.get('budget')||'non précisé'}`;
-    location.href='mailto:lf@ludovicfreitas.com?subject='+encodeURIComponent('Projet : '+d.get('entreprise'))+'&body='+encodeURIComponent(body);
-    return;
-  }
   b.disabled=true;st.className='status';st.textContent='Envoi en cours…';
   try{
     const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
